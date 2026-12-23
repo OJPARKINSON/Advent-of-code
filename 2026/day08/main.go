@@ -4,25 +4,52 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
+
+type Input struct {
+	Seed   string
+	Start  int
+	Length int
+}
 
 func main() {
 	fmt.Println("Part 1: ", part1(readInput("./input1.txt")))
 }
 
+func reverse(str string) (result string) {
+	for _, v := range str {
+		result = string(v) + result
+	}
+	return
+}
+
 func part1(rows []string) string {
-	for _, row := range rows {
-		name, value, ok := strings.Cut(row, ": ")
-		if !ok {
-			continue
-		}
+	start, err := strconv.Atoi(strings.Split(rows[1], " ")[2])
+	length, err := strconv.Atoi(strings.Split(rows[2], " ")[2])
 
-		fmt.Println(name, value)
-
+	if err != nil {
+		panic(err)
 	}
 
-	return ""
+	input := Input{
+		Seed:   strings.Split(rows[0], " ")[1],
+		Start:  start,
+		Length: length,
+	}
+
+	var curSeed strings.Builder
+
+	step := 1
+	curSeed.WriteString(input.Seed)
+	for n := len(input.Seed); n <= (input.Length + input.Start); {
+		curSeed.WriteString(reverse(curSeed.String()[step-1 : (step-1)+step]))
+
+		n += len(curSeed.String()[step : step+step])
+		step++
+	}
+	return curSeed.String()[input.Start-1 : input.Start-1+input.Length]
 }
 
 func readInput(path string) []string {
