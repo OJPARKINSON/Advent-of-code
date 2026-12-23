@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -18,11 +19,10 @@ func main() {
 	fmt.Println("Part 1: ", part1(readInput("./input1.txt")))
 }
 
-func reverse(str string) (result string) {
-	for _, v := range str {
-		result = string(v) + result
-	}
-	return
+func reverse(str string) string {
+	b := []byte(str)
+	slices.Reverse(b)
+	return string(b)
 }
 
 func part1(rows []string) string {
